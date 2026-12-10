@@ -1,6 +1,6 @@
 # 07 Testing
 
-**Status:** In progress
+**Status:** Done
 
 | Command | Runs |
 | --- | --- |
@@ -31,7 +31,14 @@ The tests check what the *server received*, not what the UI claims it sent.
 The test build differs from the real one in one way: it has access to `localhost` and `127.0.0.1` from
 the start, because Playwright can't click Chrome's permission prompt.
 
+The DevTools panel is tested as an ordinary page with a stand-in for Chrome's DevTools API. The conversion is
+tested with records captured from real DevTools.
+
+To check the look, run `npm run build:test`, start `npm run test:server`, then `node scripts/screenshots.mjs <folder>`.
+
 ## Checked by hand
+
+Load the extension first: `npm run build`, then `chrome://extensions` → Developer mode → **Load unpacked** → `dist/`.
 
 - [ ] First send to a new site shows the permission prompt; allowing and denying both behave as in [02](02-sending-and-cookies.md)
 - [ ] The toolbar icon opens the side panel, and the layout works at its narrowest width

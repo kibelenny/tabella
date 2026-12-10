@@ -22,6 +22,8 @@ export default defineConfig(({ mode }) => ({
     rolldownOptions: {
       input: {
         app: resolve(root, 'app.html'),
+        devtools: resolve(root, 'devtools.html'),
+        panel: resolve(root, 'panel.html'),
         background: resolve(root, 'src/background.ts'),
       },
       output: {

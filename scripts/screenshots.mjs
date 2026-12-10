@@ -50,4 +50,6 @@ await page.getByLabel('Field 1 type').selectOption('file');
 await page.getByRole('textbox', { name: 'URL' }).fill('https://localhost:9/');
 await page.getByRole('button', { name: 'Dismiss' }).click();
 await shoot('6-form-narrow', 320, 640);
+await page.getByRole('button', { name: 'History', exact: true }).click();
+await shoot('7-history', 380, 640);
 await context.close();

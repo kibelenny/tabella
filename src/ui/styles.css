@@ -168,6 +168,7 @@ textarea[aria-invalid='true'] { border-color: var(--red); }
 .detail pre { max-height: 110px; padding: 0 12px 8px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* Lists of requests: history and the DevTools panel */
+.app.list-page { display: flex; }
 .list-bar { flex: none; padding: 8px 12px; border-bottom: 1px solid var(--line); }
 .list-bar input { flex: 1; }
 .list { flex: 1; min-height: 0; padding: 0; overflow: auto; list-style: none; }

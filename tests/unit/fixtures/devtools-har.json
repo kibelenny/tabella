@@ -1,0 +1,427 @@
+[
+ {
+  "_resourceType": "fetch",
+  "startedDateTime": "2026-12-10T17:24:30.181Z",
+  "time": 6.15599998855032,
+  "request": {
+   "method": "POST",
+   "url": "http://localhost:4787/echo?json",
+   "httpVersion": "HTTP/1.1",
+   "headers": [
+    {
+     "name": "Accept",
+     "value": "*/*"
+    },
+    {
+     "name": "Accept-Encoding",
+     "value": "gzip, deflate, br, zstd"
+    },
+    {
+     "name": "Accept-Language",
+     "value": "en-GB,en-US;q=0.9,en;q=0.8"
+    },
+    {
+     "name": "Connection",
+     "value": "keep-alive"
+    },
+    {
+     "name": "Content-Length",
+     "value": "7"
+    },
+    {
+     "name": "Cookie",
+     "value": "plain=1; httponly=1; lax=1; strict=1"
+    },
+    {
+     "name": "Host",
+     "value": "localhost:4787"
+    },
+    {
+     "name": "Origin",
+     "value": "http://localhost:4787"
+    },
+    {
+     "name": "Referer",
+     "value": "http://localhost:4787/set-cookie"
+    },
+    {
+     "name": "Sec-Fetch-Dest",
+     "value": "empty"
+    },
+    {
+     "name": "Sec-Fetch-Mode",
+     "value": "cors"
+    },
+    {
+     "name": "Sec-Fetch-Site",
+     "value": "same-origin"
+    },
+    {
+     "name": "User-Agent",
+     "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+    },
+    {
+     "name": "X-A",
+     "value": "1"
+    },
+    {
+     "name": "content-type",
+     "value": "application/json"
+    },
+    {
+     "name": "sec-ch-ua",
+     "value": "\"Chromium\";v=\"159\", \"Not/A)Brand\";v=\"8\""
+    },
+    {
+     "name": "sec-ch-ua-mobile",
+     "value": "?0"
+    },
+    {
+     "name": "sec-ch-ua-platform",
+     "value": "\"macOS\""
+    }
+   ],
+   "queryString": [
+    {
+     "name": "json",
+     "value": ""
+    }
+   ],
+   "cookies": [
+    {
+     "name": "plain",
+     "value": "1",
+     "path": "/",
+     "domain": "localhost",
+     "expires": "1969-12-31T23:59:59.000Z",
+     "httpOnly": false,
+     "secure": false
+    },
+    {
+     "name": "httponly",
+     "value": "1",
+     "path": "/",
+     "domain": "localhost",
+     "expires": "1969-12-31T23:59:59.000Z",
+     "httpOnly": true,
+     "secure": false
+    },
+    {
+     "name": "lax",
+     "value": "1",
+     "path": "/",
+     "domain": "localhost",
+     "expires": "1969-12-31T23:59:59.000Z",
+     "httpOnly": false,
+     "secure": false,
+     "sameSite": "Lax"
+    },
+    {
+     "name": "strict",
+     "value": "1",
+     "path": "/",
+     "domain": "localhost",
+     "expires": "1969-12-31T23:59:59.000Z",
+     "httpOnly": true,
+     "secure": false,
+     "sameSite": "Strict"
+    }
+   ],
+   "headersSize": 667,
+   "bodySize": 7,
+   "postData": {
+    "mimeType": "application/json",
+    "text": "{\"a\":1}"
+   }
+  },
+  "response": {
+   "status": 200
+  }
+ },
+ {
+  "_resourceType": "fetch",
+  "startedDateTime": "2026-12-10T17:24:30.190Z",
+  "time": 12.132000003475696,
+  "request": {
+   "method": "POST",
+   "url": "http://localhost:4787/echo?form",
+   "httpVersion": "HTTP/1.1",
+   "headers": [
+    {
+     "name": "Accept",
+     "value": "*/*"
+    },
+    {
+     "name": "Accept-Encoding",
+     "value": "gzip, deflate, br, zstd"
+    },
+    {
+     "name": "Accept-Language",
+     "value": "en-GB,en-US;q=0.9,en;q=0.8"
+    },
+    {
+     "name": "Connection",
+     "value": "keep-alive"
+    },
+    {
+     "name": "Content-Length",
+     "value": "270"
+    },
+    {
+     "name": "Content-Type",
+     "value": "multipart/form-data; boundary=----WebKitFormBoundaryqRhXJBAljBWDoDAA"
+    },
+    {
+     "name": "Cookie",
+     "value": "plain=1; httponly=1; lax=1; strict=1"
+    },
+    {
+     "name": "Host",
+     "value": "localhost:4787"
+    },
+    {
+     "name": "Origin",
+     "value": "http://localhost:4787"
+    },
+    {
+     "name": "Referer",
+     "value": "http://localhost:4787/set-cookie"
+    },
+    {
+     "name": "Sec-Fetch-Dest",
+     "value": "empty"
+    },
+    {
+     "name": "Sec-Fetch-Mode",
+     "value": "cors"
+    },
+    {
+     "name": "Sec-Fetch-Site",
+     "value": "same-origin"
+    },
+    {
+     "name": "User-Agent",
+     "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+    },
+    {
+     "name": "sec-ch-ua",
+     "value": "\"Chromium\";v=\"159\", \"Not/A)Brand\";v=\"8\""
+    },
+    {
+     "name": "sec-ch-ua-mobile",
+     "value": "?0"
+    },
+    {
+     "name": "sec-ch-ua-platform",
+     "value": "\"macOS\""
+    }
+   ],
+   "queryString": [
+    {
+     "name": "form",
+     "value": ""
+    }
+   ],
+   "cookies": [
+    {
+     "name": "plain",
+     "value": "1",
+     "path": "/",
+     "domain": "localhost",
+     "expires": "1969-12-31T23:59:59.000Z",
+     "httpOnly": false,
+     "secure": false
+    },
+    {
+     "name": "httponly",
+     "value": "1",
+     "path": "/",
+     "domain": "localhost",
+     "expires": "1969-12-31T23:59:59.000Z",
+     "httpOnly": true,
+     "secure": false
+    },
+    {
+     "name": "lax",
+     "value": "1",
+     "path": "/",
+     "domain": "localhost",
+     "expires": "1969-12-31T23:59:59.000Z",
+     "httpOnly": false,
+     "secure": false,
+     "sameSite": "Lax"
+    },
+    {
+     "name": "strict",
+     "value": "1",
+     "path": "/",
+     "domain": "localhost",
+     "expires": "1969-12-31T23:59:59.000Z",
+     "httpOnly": true,
+     "secure": false,
+     "sameSite": "Strict"
+    }
+   ],
+   "headersSize": 713,
+   "bodySize": 270,
+   "postData": {
+    "mimeType": "multipart/form-data; boundary=----WebKitFormBoundaryqRhXJBAljBWDoDAA",
+    "text": "------WebKitFormBoundaryqRhXJBAljBWDoDAA\r\nContent-Disposition: form-data; name=\"t\"\r\n\r\nx\r\n------WebKitFormBoundaryqRhXJBAljBWDoDAA\r\nContent-Disposition: form-data; name=\"f\"; filename=\"h.txt\"\r\nContent-Type: text/plain\r\n\r\nhello\r\n------WebKitFormBoundaryqRhXJBAljBWDoDAA--\r\n",
+    "params": [
+     {
+      "name": "t",
+      "value": "x"
+     },
+     {
+      "name": "f",
+      "value": "(binary)"
+     }
+    ]
+   }
+  },
+  "response": {
+   "status": 200
+  }
+ },
+ {
+  "_resourceType": "fetch",
+  "startedDateTime": "2026-12-10T17:24:30.203Z",
+  "time": 1.551000023027882,
+  "request": {
+   "method": "POST",
+   "url": "http://localhost:4787/echo?url",
+   "httpVersion": "HTTP/1.1",
+   "headers": [
+    {
+     "name": "Accept",
+     "value": "*/*"
+    },
+    {
+     "name": "Accept-Encoding",
+     "value": "gzip, deflate, br, zstd"
+    },
+    {
+     "name": "Accept-Language",
+     "value": "en-GB,en-US;q=0.9,en;q=0.8"
+    },
+    {
+     "name": "Connection",
+     "value": "keep-alive"
+    },
+    {
+     "name": "Content-Length",
+     "value": "5"
+    },
+    {
+     "name": "Content-Type",
+     "value": "application/x-www-form-urlencoded;charset=UTF-8"
+    },
+    {
+     "name": "Cookie",
+     "value": "plain=1; httponly=1; lax=1; strict=1"
+    },
+    {
+     "name": "Host",
+     "value": "localhost:4787"
+    },
+    {
+     "name": "Origin",
+     "value": "http://localhost:4787"
+    },
+    {
+     "name": "Referer",
+     "value": "http://localhost:4787/set-cookie"
+    },
+    {
+     "name": "Sec-Fetch-Dest",
+     "value": "empty"
+    },
+    {
+     "name": "Sec-Fetch-Mode",
+     "value": "cors"
+    },
+    {
+     "name": "Sec-Fetch-Site",
+     "value": "same-origin"
+    },
+    {
+     "name": "User-Agent",
+     "value": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+    },
+    {
+     "name": "sec-ch-ua",
+     "value": "\"Chromium\";v=\"159\", \"Not/A)Brand\";v=\"8\""
+    },
+    {
+     "name": "sec-ch-ua-mobile",
+     "value": "?0"
+    },
+    {
+     "name": "sec-ch-ua-platform",
+     "value": "\"macOS\""
+    }
+   ],
+   "queryString": [
+    {
+     "name": "url",
+     "value": ""
+    }
+   ],
+   "cookies": [
+    {
+     "name": "plain",
+     "value": "1",
+     "path": "/",
+     "domain": "localhost",
+     "expires": "1969-12-31T23:59:59.000Z",
+     "httpOnly": false,
+     "secure": false
+    },
+    {
+     "name": "httponly",
+     "value": "1",
+     "path": "/",
+     "domain": "localhost",
+     "expires": "1969-12-31T23:59:59.000Z",
+     "httpOnly": true,
+     "secure": false
+    },
+    {
+     "name": "lax",
+     "value": "1",
+     "path": "/",
+     "domain": "localhost",
+     "expires": "1969-12-31T23:59:59.000Z",
+     "httpOnly": false,
+     "secure": false,
+     "sameSite": "Lax"
+    },
+    {
+     "name": "strict",
+     "value": "1",
+     "path": "/",
+     "domain": "localhost",
+     "expires": "1969-12-31T23:59:59.000Z",
+     "httpOnly": true,
+     "secure": false,
+     "sameSite": "Strict"
+    }
+   ],
+   "headersSize": 689,
+   "bodySize": 5,
+   "postData": {
+    "mimeType": "application/x-www-form-urlencoded;charset=UTF-8",
+    "text": "q=a+b",
+    "params": [
+     {
+      "name": "q",
+      "value": "a+b"
+     }
+    ]
+   }
+  },
+  "response": {
+   "status": 200
+  }
+ }
+]

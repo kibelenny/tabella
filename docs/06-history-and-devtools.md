@@ -1,6 +1,6 @@
 # 06 History and DevTools
 
-**Status:** In progress. History is done.
+**Status:** Done. The DevTools panel still needs a check by hand inside real DevTools, see [07](07-testing.md).
 
 ## History
 
@@ -30,6 +30,6 @@ out and browser cookies stay on, so the request uses your current session and no
 
 ### How
 
-The panel converts the DevTools record (HAR format) into the request object and writes it to
-`chrome.storage`. An open app page picks it up from there. If none is open, the side panel opens,
-or a tab if Chrome refuses to open the panel.
+The panel converts the DevTools record (HAR format) into the request object, writes it to
+`chrome.storage.session` (memory only), and opens the side panel, or a tab if Chrome refuses. Any app page
+that is visible, or that opens within 10 seconds, loads it.
