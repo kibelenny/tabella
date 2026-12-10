@@ -34,7 +34,8 @@ the start, because Playwright can't click Chrome's permission prompt.
 The DevTools panel is tested as an ordinary page with a stand-in for Chrome's DevTools API. The conversion is
 tested with records captured from real DevTools.
 
-To check the look, run `npm run build:test`, start `npm run test:server`, then `node scripts/screenshots.mjs <folder>`.
+`npm run screenshots` retakes the README screenshots in `docs/images`. Run it after changing how the app looks.
+It needs port 3000 to be free.
 
 ## Checked by hand
 

@@ -169,6 +169,21 @@ test('cancels a slow request', async ({ app }) => {
   await expect(app.getByText('404 Not Found')).toBeVisible();
 });
 
+test('fits a narrow side panel', async ({ app }) => {
+  await app.setViewportSize({ width: 320, height: 640 });
+  await app.getByLabel('Method').selectOption('OPTIONS');
+  await app.getByRole('tab', { name: 'Body' }).click();
+  await app.getByRole('radio', { name: 'form-data' }).check();
+  await app.getByLabel('Field 1 name').fill('document');
+  await app.getByLabel('Field 1 type').selectOption('file');
+  const cutOff = await app.evaluate(() =>
+    [...document.querySelectorAll('button, select, input:not([type=file])')]
+      .filter((element) => element.getBoundingClientRect().right > innerWidth)
+      .map((element) => element.getAttribute('aria-label') ?? element.textContent),
+  );
+  expect(cutOff).toEqual([]);
+});
+
 test('explains a missing response', async ({ app }) => {
   await url(app).fill('localhost:9');
   await send(app);

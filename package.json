@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "npm run build:test && playwright test",
-    "test:server": "node tests/server.mjs"
+    "test:server": "node tests/server.mjs",
+    "screenshots": "npm run build:test && node scripts/screenshots.mjs"
   },
   "dependencies": {
     "preact": "^11.3.0"
