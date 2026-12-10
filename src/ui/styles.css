@@ -63,7 +63,7 @@ button.remove { width: 24px; height: 24px; padding: 0; border: 0; background: no
 button.remove:disabled { visibility: hidden; }
 
 .address { display: flex; flex: none; flex-wrap: wrap; gap: 6px; padding: 8px 12px; }
-.toolbar { display: flex; flex: 1 0 100%; align-items: center; margin-right: -6px; }
+.toolbar { display: flex; flex: 1 0 100%; min-width: 0; max-width: calc(100% + 6px); align-items: center; margin-right: -6px; }
 .toolbar select { font-weight: 600; }
 .toolbar .push { flex: 1; }
 .address > input, .address > .primary { height: 32px; }
