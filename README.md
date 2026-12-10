@@ -1,11 +1,11 @@
-# mini-postman
+# Tabella
 
 A Chrome extension for quickly testing APIs that have no Swagger page. Paste a curl command or fill in a
 request, send it with the cookies your browser already has, and read the JSON in a collapsible tree.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/tab-dark.png">
-  <img src="docs/images/tab-light.png" alt="mini-postman in a full tab: a POST request with a JSON body on the left, and the response as a collapsible tree on the right">
+  <img src="docs/images/tab-light.png" alt="Tabella in a full tab: a POST request with a JSON body on the left, and the response as a collapsible tree on the right">
 </picture>
 
 It opens in Chrome's side panel, next to the app you're working on, or in a full tab when you need more room.
@@ -24,7 +24,7 @@ It opens in Chrome's side panel, next to the app you're working on, or in a full
 - **JSON tree.** Collapse nodes, open everything to a depth, search, and copy paths like `data[0].customer.email`.
   It stays quick with responses of several MB, and large IDs keep their exact digits.
 - **History.** The last 100 requests, ready to load again.
-- **DevTools tab.** Lists the API calls a page makes. Press **Use** on one to open it in mini-postman.
+- **DevTools tab.** Lists the API calls a page makes. Press **Use** on one to open it in Tabella.
 
 ## Install
 
@@ -33,7 +33,7 @@ You need Node.js 22.12 or later and Chrome 123 or later. In the project folder:
 1. Run `npm install`, then `npm run build`.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Choose **Load unpacked** and pick the `dist` folder.
-4. Click the mini-postman icon in the toolbar.
+4. Click the Tabella icon in the toolbar.
 
 To update, run `npm run build` again and press the reload button on the extension's card.
 

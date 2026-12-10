@@ -19,9 +19,9 @@ headers you typed, such as `Authorization`. Browser cookies are never saved.
 
 For finding out how an undocumented API works:
 
-1. Open DevTools on the app you're looking at and choose the **mini-postman** tab.
+1. Open DevTools on the app you're looking at and choose the **Tabella** tab.
 2. Use the page. Its fetch and XHR calls appear in a list that you can filter.
-3. Press **Use** on one. It opens in mini-postman, ready to edit and send.
+3. Press **Use** on one. It opens in Tabella, ready to edit and send.
 
 Calls made before DevTools was opened may be missing. Reload the page to catch them.
 

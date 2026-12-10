@@ -1,4 +1,4 @@
-# mini-postman docs
+# Tabella docs
 
 A Chrome extension for quickly testing APIs that have no Swagger page. Paste a curl command or
 fill in a request, send it with the cookies your browser already has, and read the JSON response
