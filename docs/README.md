@@ -14,7 +14,7 @@ changes, its doc changes in the same commit.
 | [03 Curl import and export](03-curl.md) | What a pasted curl command turns into | Done |
 | [04 Request editor](04-request-editor.md) | Method, URL, headers and body types | Done |
 | [05 Response and JSON viewer](05-json-viewer.md) | Collapsing, depth, search, copying paths | Done |
-| [06 History and DevTools](06-history-and-devtools.md) | Re-running requests, picking them up from a page | Planned |
+| [06 History and DevTools](06-history-and-devtools.md) | Re-running requests, picking them up from a page | In progress |
 | [07 Testing](07-testing.md) | What is automated and what is checked by hand | In progress |
 
 Status is one of **Planned**, **In progress**, or **Done** (built, with its automated tests passing).
@@ -27,7 +27,7 @@ Each one ends in a commit.
 - [x] 2. Project setup, test server, and proof that browser cookies are sent
 - [x] 3. Curl import and export
 - [x] 4. Request editor, response view and JSON tree
-- [ ] 5. History
+- [x] 5. History
 - [ ] 6. DevTools panel
 
 ## Not in the first version

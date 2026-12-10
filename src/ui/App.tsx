@@ -4,12 +4,14 @@ import { buildRequest } from '../core/build';
 import { toCurl } from '../core/curl/export';
 import { looksLikeCurl, parseCurl } from '../core/curl/parse';
 import { saveDraft } from '../core/draft';
+import { recordSend, type Outcome } from '../core/history';
 import { activeFields, METHODS, type ApiRequest } from '../core/request';
 import { NetworkError, send, type ApiResponse } from '../core/send';
 import { BodyPane } from './BodyPane';
 import { CookiePane } from './CookiePane';
 import { CopyButton } from './CopyButton';
 import { FieldTable } from './FieldTable';
+import { HistoryList } from './HistoryList';
 import { ResponseView } from './ResponseView';
 import { Tabs } from './Tabs';
 
@@ -33,6 +35,7 @@ export function App({ initial }: { initial: ApiRequest }) {
   const [notice, setNotice] = useState<Notice | null>(null);
   /** Changes when a different request is loaded, so panes don't keep state from the last one. */
   const [loadCount, setLoadCount] = useState(0);
+  const [showHistory, setShowHistory] = useState(false);
   const running = useRef<AbortController | null>(null);
 
   const change = (part: Partial<ApiRequest>) => setRequest((current) => ({ ...current, ...part }));
@@ -49,6 +52,7 @@ export function App({ initial }: { initial: ApiRequest }) {
     setPane(next.body.type === 'none' ? 'headers' : 'body');
     setResult({ type: 'none' });
     setNotice(newNotice);
+    setShowHistory(false);
     setLoadCount((count) => count + 1);
   };
 
@@ -74,7 +78,10 @@ export function App({ initial }: { initial: ApiRequest }) {
     running.current = controller;
     // After loading another request, this one must not touch the screen any more.
     const show = (next: Result) => running.current === controller && setResult(next);
+    const record = (outcome: Outcome) => recordSend(request, outcome).catch(console.error);
     let url = '';
+    let sent = false;
+    setShowHistory(false);
     try {
       url = buildRequest(request).url;
       if (!(await requestAccess(url))) {
@@ -82,9 +89,12 @@ export function App({ initial }: { initial: ApiRequest }) {
         return;
       }
       show({ type: 'sending' });
+      sent = true;
       const response = await send(request, controller.signal);
+      void record({ status: response.status, durationMs: response.durationMs });
       show({ type: 'response', response, id: ++resultId });
     } catch (error) {
+      if (sent) void record({ failure: controller.signal.aborted ? 'Cancelled' : 'No response' });
       if (controller.signal.aborted) show({ type: 'problem', text: 'Cancelled.' });
       else if (error instanceof NetworkError) show({ type: 'no-response', url });
       else show({ type: 'problem', text: (error as Error).message });
@@ -130,6 +140,9 @@ export function App({ initial }: { initial: ApiRequest }) {
               ))}
             </select>
             <span class="push" />
+            <button type="button" class="quiet" aria-pressed={showHistory} onClick={() => setShowHistory(!showHistory)}>
+              History
+            </button>
             <CopyButton label="Copy as curl" text={() => toCurl(request)} />
             {!location.search.includes('tab') && (
               <button type="button" class="quiet" onClick={() => void openTab()}>Open in tab</button>
@@ -201,7 +214,11 @@ export function App({ initial }: { initial: ApiRequest }) {
         </datalist>
       </section>
 
-      {result.type === 'response' ? (
+      {showHistory ? (
+        <section class="response" aria-label="History">
+          <HistoryList onPick={(entry) => replace(entry.request, 'Loaded from history.')} />
+        </section>
+      ) : result.type === 'response' ? (
         <ResponseView key={result.id} response={result.response} />
       ) : (
         <section class="response" aria-label="Response">

@@ -1,10 +1,11 @@
 # 06 History and DevTools
 
-**Status:** Planned
+**Status:** In progress. History is done.
 
 ## History
 
-- Every send is recorded with its time, status and duration. The latest 100 are kept.
+- Every send is recorded with its time, status and duration, including failed and cancelled ones. The latest 100
+  are kept.
 - Clicking an entry loads it into the editor. It doesn't send until you press **Send**.
 - Sending the same request again updates its entry instead of adding another.
 - You can delete one entry or clear them all.

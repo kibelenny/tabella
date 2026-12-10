@@ -134,6 +134,34 @@ test('explains a missing response', async ({ app }) => {
   await expect(app.getByText('No response from localhost:9')).toBeVisible();
 });
 
+test('history lists sends, loads them without sending, and can be cleared', async ({ app }) => {
+  await app.getByLabel('Header 1 name').fill('X-Kept');
+  await app.getByLabel('Header 1 value').fill('yes');
+  for (const path of ['echo', 'status/404', 'echo']) {
+    await url(app).fill(`${SERVER}/${path}`);
+    await send(app);
+    await expect(app.locator('.status-line strong')).toHaveText(path === 'echo' ? '200 OK' : '404 Not Found');
+  }
+  await url(app).fill('localhost:9/down');
+  await send(app);
+  await expect(app.getByText('No response from')).toBeVisible();
+
+  await app.getByRole('button', { name: 'History', exact: true }).click();
+  await expect(app.locator('.list .url')).toHaveText(['localhost:9/down', 'localhost:4787/echo', 'localhost:4787/status/404']);
+  await app.getByRole('button', { name: /^Delete GET localhost:9/ }).click();
+  await app.getByLabel('Filter history').fill('404');
+  await app.locator('.pick').click();
+  await expect(url(app)).toHaveValue(`${SERVER}/status/404`);
+  await expect(app.getByLabel('Header 1 value')).toHaveValue('yes');
+  await expect(app.getByText('The response will appear here.')).toBeVisible();
+
+  await app.getByRole('button', { name: 'History', exact: true }).click();
+  await expect(app.locator('.list li')).toHaveCount(2);
+  await app.getByRole('button', { name: 'Clear history' }).click();
+  await app.getByRole('button', { name: 'Delete all 2' }).click();
+  await expect(app.getByText('Nothing here yet.')).toBeVisible();
+});
+
 test.describe('JSON tree', () => {
   const row = (page: Page, text: string | RegExp) => page.getByRole('treeitem').filter({ hasText: text });
 
