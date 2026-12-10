@@ -2,6 +2,8 @@
   "name": "tabella",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
+  "repository": "github:kibelenny/tabella",
   "type": "module",
   "scripts": {
     "dev": "vite build --watch",

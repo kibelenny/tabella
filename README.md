@@ -28,14 +28,22 @@ It opens in Chrome's side panel, next to the app you're working on, or in a full
 
 ## Install
 
-You need Node.js 22.12 or later and Chrome 123 or later. In the project folder:
+You need Node.js 22.12 or later and Chrome 123 or later.
 
-1. Run `npm install`, then `npm run build`.
+1. Download and build it:
+
+   ```sh
+   git clone https://github.com/kibelenny/tabella.git
+   cd tabella
+   npm install
+   npm run build
+   ```
+
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Choose **Load unpacked** and pick the `dist` folder.
 4. Click the Tabella icon in the toolbar.
 
-To update, run `npm run build` again and press the reload button on the extension's card.
+To update, run `git pull`, `npm install` and `npm run build`, then press the reload button on the extension's card.
 
 ## Use
 
@@ -71,3 +79,7 @@ These come from the browser:
 | `npm run screenshots` | Retakes the screenshots above, using a demo API on port 3000 |
 
 Built with TypeScript, Preact and Vite. How each part is meant to work is described in [docs](docs/README.md).
+
+## Licence
+
+[MIT](LICENSE)
