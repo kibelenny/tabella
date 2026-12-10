@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { requestAccess } from '../core/access';
 import { buildRequest } from '../core/build';
 import { toCurl } from '../core/curl/export';
@@ -86,7 +86,7 @@ export function App({ initial }: { initial: ApiRequest }) {
     }
   };
 
-  const run = useCallback(async () => {
+  const run = async () => {
     if (running.current) return;
     const controller = new AbortController();
     running.current = controller;
@@ -115,17 +115,22 @@ export function App({ initial }: { initial: ApiRequest }) {
     } finally {
       if (running.current === controller) running.current = null;
     }
-  }, [request]);
+  };
+
+  // Updated on every render, not in an effect: effects run after the repaint, and a quick
+  // Cmd/Ctrl+Enter before that would send the request without the last edit.
+  const latestRun = useRef(run);
+  latestRun.current = run;
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== 'Enter' || !(e.metaKey || e.ctrlKey)) return;
       e.preventDefault();
-      void run();
+      void latestRun.current();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [run]);
+  }, []);
 
   const openTab = async () => {
     await saveDraft(request);

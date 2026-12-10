@@ -101,6 +101,19 @@ test('types headers into the empty row, and sends with the keyboard', async ({ a
   expect(headers).not.toHaveProperty('x-two');
 });
 
+test('the keyboard shortcut sends the latest edit, even before the screen repaints', async ({ app }) => {
+  await url(app).fill(`${SERVER}/echo?old`);
+  await app.waitForTimeout(100);
+  await url(app).evaluate(async (element: HTMLInputElement, value) => {
+    element.value = value;
+    element.dispatchEvent(new InputEvent('input', { bubbles: true }));
+    // Enough for the app to take in the edit, but not for a repaint.
+    for (let i = 0; i < 10; i++) await Promise.resolve();
+    element.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', ctrlKey: true, bubbles: true }));
+  }, `${SERVER}/echo?new`);
+  expect((await rawResponse(app)).path).toBe('/echo?new');
+});
+
 test('sends form-data with a file', async ({ app }) => {
   await url(app).fill(`${SERVER}/echo`);
   await app.getByLabel('Method').selectOption('POST');
