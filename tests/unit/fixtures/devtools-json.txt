@@ -1,0 +1,14 @@
+curl 'https://api.example.com/v1/loans?status=active&page=2' \
+  -H 'accept: application/json, text/plain, */*' \
+  -H 'accept-language: en-GB,en;q=0.9' \
+  -H 'authorization: Bearer eyJhbGciOi.abc.def' \
+  -H 'content-type: application/json' \
+  -b 'session=abc123; theme=dark' \
+  -H 'origin: https://app.example.com' \
+  -H 'priority: u=1, i' \
+  -H 'referer: https://app.example.com/' \
+  -H 'sec-ch-ua: "Chromium";v="140", "Not=A?Brand";v="24"' \
+  -H 'sec-ch-ua-mobile: ?0' \
+  -H 'sec-fetch-mode: cors' \
+  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)' \
+  --data-raw $'{"note":"it\'s here\u0021","amount":1500,"path":"C:\\\\x"}'

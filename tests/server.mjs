@@ -1,7 +1,7 @@
 // A local API for the end-to-end tests. Run it alone with: npm run test:server
 import { createServer } from 'node:http';
 
-const PORT = 4787;
+const PORT = Number(process.env.PORT ?? 4787);
 
 const json = (res, data, status = 200) => {
   res.writeHead(status, { 'content-type': 'application/json' });

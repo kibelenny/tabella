@@ -1,6 +1,6 @@
 # 03 Curl import and export
 
-**Status:** Planned
+**Status:** In progress. The parser and exporter are done and tested; the paste and copy buttons come with the editor.
 
 ## Import
 
@@ -21,11 +21,16 @@ and gets a clear error.
 | `--data-urlencode` | Encoded the way curl does, then treated like `-d` |
 | `-F` | form-data row. `@file` becomes a row asking you to pick the file |
 | `-G` | Data moves to the query string |
-| `-u` | `Authorization: Basic …` |
+| `-u`, or `user:pass@` in the URL | `Authorization: Basic …` |
 | `-b`, `-H 'Cookie: …'` | `Cookie` header row, and browser cookies are turned **off** |
 | `-A`, `-e` | `User-Agent`, `Referer` |
 | `-s`, `-k`, `-L`, `-i`, `--compressed` and similar | Ignored, as they don't change the request |
 | Any other flag | Ignored, with a warning |
+
+JSON sent with plain `-d` and no JSON `Content-Type` stays raw text with a form content type, because that is
+what curl really sends. The app warns you, since it's usually a mistake.
+
+Shell variables such as `$TOKEN` are kept as text, with a warning. Anything after the command (`| jq`) is ignored.
 
 Two special cases for DevTools output:
 

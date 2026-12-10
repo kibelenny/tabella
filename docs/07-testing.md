@@ -11,6 +11,9 @@
 
 Curl parsing and export, body building, JSON tree logic, history rules, HAR conversion.
 
+The curl tests also run commands through the real `curl` and check that our version of the request reaches the
+server looking the same.
+
 ## End-to-end tests
 
 Playwright loads the built extension into its own Chromium, next to a small local server:
