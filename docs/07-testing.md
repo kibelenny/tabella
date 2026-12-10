@@ -1,6 +1,6 @@
 # 07 Testing
 
-**Status:** Planned
+**Status:** In progress
 
 | Command | Runs |
 | --- | --- |

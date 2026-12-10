@@ -1,6 +1,6 @@
 # 01 Architecture
 
-**Status:** Planned
+**Status:** In progress
 
 ## Parts
 

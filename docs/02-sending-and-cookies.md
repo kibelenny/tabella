@@ -1,6 +1,6 @@
 # 02 Sending and cookies
 
-**Status:** Planned
+**Status:** In progress. Cookies and header rules work and are tested; the permission prompt and UI are next.
 
 ## First send to a site
 
@@ -28,6 +28,7 @@ With the toggle on, the app lists the names of the cookies the browser holds for
 
 ### Known limits
 
+- A redirect to a site you haven't allowed yet can fail, because CORS applies there.
 - If Chrome is set to block third-party cookies, `SameSite` cookies may not be sent. The
   workaround is to turn the toggle off and paste the `Cookie` header.
 - Partitioned cookies (CHIPS) belong to another site's context and are not sent.
