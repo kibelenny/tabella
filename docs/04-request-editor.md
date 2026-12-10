@@ -31,6 +31,11 @@ Switching the body type and back keeps what you typed.
 For JSON and urlencoded, a `Content-Type` row of your own wins. Invalid JSON can still be sent, since
 testing how an API handles bad input is a fair use.
 
+## Clearing a request
+
+**Clear request** empties everything: method, URL, headers, body, the cookie toggle and the response on screen.
+**Undo** brings the request back. History is not affected.
+
 ## Replacing a request
 
 Importing a curl command, opening a history entry or sending one over from DevTools replaces the

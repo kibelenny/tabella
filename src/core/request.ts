@@ -31,6 +31,10 @@ export function emptyRequest(): ApiRequest {
   return { method: 'GET', url: '', headers: [], useBrowserCookies: true, body: { type: 'none' } };
 }
 
+/** True if there is nothing in the request that clearing it would lose. */
+export const isBlank = ({ method, url, headers, useBrowserCookies, body }: ApiRequest) =>
+  method === 'GET' && url === '' && headers.length === 0 && useBrowserCookies && body.type === 'none';
+
 export const field = (name: string, value: string, enabled = true): Field => ({ name, value, enabled });
 
 export const sameName = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();

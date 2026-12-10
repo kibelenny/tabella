@@ -40,6 +40,47 @@ test('undoes an import', async ({ app }) => {
   await expect(url(app)).toHaveValue('https://first.example/');
 });
 
+test('clears the whole request, and can undo that', async ({ app, context, extensionId }) => {
+  const clear = app.getByRole('button', { name: 'Clear request' });
+  await expect(clear).toBeDisabled();
+  await paste(app, `curl ${SERVER}/echo -X PUT -H 'Authorization: Bearer secret' -b a=1 --json '{"n":1}'`);
+  await send(app);
+  await expect(app.getByText('200 OK')).toBeVisible();
+
+  await clear.click();
+  await expect(url(app)).toHaveValue('');
+  await expect(url(app)).toBeFocused();
+  await expect(app.getByLabel('Method')).toHaveValue('GET');
+  await expect(app.getByLabel('Header 1 name')).toHaveValue('');
+  await expect(app.getByRole('tab', { name: 'Cookies', exact: true })).toBeVisible();
+  await expect(app.getByText('The response will appear here.')).toBeVisible();
+  await app.getByRole('tab', { name: 'Body' }).click();
+  await expect(app.getByRole('radio', { name: 'None' })).toBeChecked();
+  await app.getByRole('radio', { name: 'JSON' }).check();
+  await expect(app.getByRole('textbox', { name: 'Body' })).toHaveValue('');
+  await app.getByRole('radio', { name: 'None' }).check();
+
+  // The saved copy is cleared too.
+  await app.waitForTimeout(400);
+  const again = await context.newPage();
+  await again.goto(`chrome-extension://${extensionId}/app.html`);
+  await expect(url(again)).toHaveValue('');
+  await expect(again.getByLabel('Header 1 name')).toHaveValue('');
+  await again.close();
+
+  await app.getByRole('button', { name: 'Undo' }).click();
+  await expect(url(app)).toHaveValue(`${SERVER}/echo`);
+  await app.getByRole('tab', { name: 'Headers' }).click();
+  await expect(app.getByLabel('Header 1 value')).toHaveValue('Bearer secret');
+});
+
+test('can undo clearing a request that only has headers', async ({ app }) => {
+  await app.getByLabel('Header 1 name').fill('X-Only');
+  await app.getByRole('button', { name: 'Clear request' }).click();
+  await app.getByRole('button', { name: 'Undo' }).click();
+  await expect(app.getByLabel('Header 1 name')).toHaveValue('X-Only');
+});
+
 test('explains a bad curl command and keeps the request', async ({ app }) => {
   await url(app).fill('https://first.example/');
   await paste(app, `curl 'https://second.example/`);

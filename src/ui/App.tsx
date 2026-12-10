@@ -6,7 +6,7 @@ import { looksLikeCurl, parseCurl } from '../core/curl/parse';
 import { saveDraft } from '../core/draft';
 import { onHandoff } from '../core/handoff';
 import { recordSend, type Outcome } from '../core/history';
-import { activeFields, METHODS, type ApiRequest } from '../core/request';
+import { activeFields, emptyRequest, isBlank, METHODS, type ApiRequest } from '../core/request';
 import { NetworkError, send, type ApiResponse } from '../core/send';
 import { BodyPane } from './BodyPane';
 import { CookiePane } from './CookiePane';
@@ -38,6 +38,7 @@ export function App({ initial }: { initial: ApiRequest }) {
   const [loadCount, setLoadCount] = useState(0);
   const [showHistory, setShowHistory] = useState(false);
   const running = useRef<AbortController | null>(null);
+  const urlInput = useRef<HTMLInputElement>(null);
 
   const change = (part: Partial<ApiRequest>) => setRequest((current) => ({ ...current, ...part }));
 
@@ -59,7 +60,12 @@ export function App({ initial }: { initial: ApiRequest }) {
 
   /** Replaces the request, and offers to undo that if there was something to lose. */
   const replace = (next: ApiRequest, text: string, warnings: string[] = []) =>
-    load(next, { text, warnings, ...(request.url && { previous: request }) });
+    load(next, { text, warnings, ...(!isBlank(request) && { previous: request }) });
+
+  const clear = () => {
+    replace(emptyRequest(), 'Cleared the request.');
+    urlInput.current?.focus();
+  };
 
   const latestReplace = useRef(replace);
   latestReplace.current = replace;
@@ -157,6 +163,7 @@ export function App({ initial }: { initial: ApiRequest }) {
             )}
           </div>
           <input
+            ref={urlInput}
             type="text"
             class="code"
             aria-label="URL"
@@ -203,6 +210,7 @@ export function App({ initial }: { initial: ApiRequest }) {
               { id: 'body', text: 'Body', count: bodyCount },
             ]}
           />
+          <button type="button" class="quiet" disabled={isBlank(request)} onClick={clear}>Clear request</button>
         </div>
 
         <div class="pane" key={loadCount}>
