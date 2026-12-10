@@ -1,0 +1,38 @@
+# 07 Testing
+
+**Status:** Planned
+
+| Command | Runs |
+| --- | --- |
+| `npm test` | Unit tests |
+| `npm run test:e2e` | Builds the extension and tests it in a real Chromium |
+
+## Unit tests
+
+Curl parsing and export, body building, JSON tree logic, history rules, HAR conversion.
+
+## End-to-end tests
+
+Playwright loads the built extension into its own Chromium, next to a small local server:
+
+| Route | Purpose |
+| --- | --- |
+| `/set-cookie` | Sets HttpOnly, `SameSite=Lax` and `SameSite=Strict` cookies |
+| `/echo` | Returns the method, headers, cookies and body it received |
+| `/redirect` | Redirects to another host, to check that headers don't leak |
+| `/big` | Several MB of JSON |
+| `/status/:code`, `/slow` | Errors, timing and cancelling |
+
+The tests check what the *server received*, not what the UI claims it sent.
+
+The test build differs from the real one in one way: it has access to `localhost` and `127.0.0.1` from
+the start, because Playwright can't click Chrome's permission prompt.
+
+## Checked by hand
+
+- [ ] First send to a new site shows the permission prompt; allowing and denying both behave as in [02](02-sending-and-cookies.md)
+- [ ] The toolbar icon opens the side panel, and the layout works at its narrowest width
+- [ ] **Open in tab** carries the request over
+- [ ] The DevTools panel lists calls, and **Use** opens one in the app
+- [ ] A real service with cookie login returns logged-in data with the toggle on
+- [ ] The same service returns logged-out data with the toggle off
