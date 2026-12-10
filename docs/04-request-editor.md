@@ -1,6 +1,6 @@
 # 04 Request editor
 
-**Status:** Planned
+**Status:** Done
 
 ## Layout
 
@@ -25,6 +25,8 @@ The request you're working on is saved as you type, so closing the panel doesn't
 | form-data | Rows of text or file | Set by the browser, as it has to generate the boundary |
 | urlencoded | Rows of text | `application/x-www-form-urlencoded` |
 | Raw | Text | Only what you set in headers |
+
+Switching the body type and back keeps what you typed.
 
 For JSON and urlencoded, a `Content-Type` row of your own wins. Invalid JSON can still be sent, since
 testing how an API handles bad input is a fair use.

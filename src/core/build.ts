@@ -15,6 +15,12 @@ export type BuiltRequest = {
 
 export class RequestError extends Error {}
 
+/** The permission Chrome grants for a URL. Ports can't be told apart, so all ports of a host are covered. */
+export function originPattern(url: string): string {
+  const { protocol, hostname } = new URL(url);
+  return `${protocol}//${hostname}/*`;
+}
+
 export function normalizeUrl(input: string): string {
   const text = input.trim();
   if (!text) throw new RequestError('Enter a URL first.');

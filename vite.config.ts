@@ -17,7 +17,7 @@ export default defineConfig(({ mode }) => ({
   plugins: [emitManifest(mode)],
   build: {
     outDir: mode === 'test' ? 'dist-test' : 'dist',
-    target: 'chrome120',
+    target: 'chrome123',
     modulePreload: false,
     rolldownOptions: {
       input: {

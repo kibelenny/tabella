@@ -1,6 +1,6 @@
 # 05 Response and JSON viewer
 
-**Status:** Planned
+**Status:** Done
 
 ## What you see
 
@@ -10,7 +10,7 @@ Status, time and size at the top, then four views:
 | --- | --- |
 | **Tree** | Collapsible JSON. The default when the response is valid JSON |
 | **Pretty** | Indented text |
-| **Raw** | The response exactly as received |
+| **Raw** | The response exactly as received. Files that aren't text get a **Save file** button |
 | **Headers** | Response headers. `Set-Cookie` is missing because browsers hide it from code |
 
 If no response arrives (DNS failure, refused connection, bad certificate), the app shows an error.
@@ -23,7 +23,9 @@ Chrome gives the same vague message for all of these, so the app lists the likel
 - **Depth 1 / 2 / 3 / All** opens everything to that level and closes the rest.
 - Select a row to see its path and full value, with buttons to copy either. Paths look like
   `data.items[3].id`.
-- Search matches keys and values, opens whatever hides a match, and steps through results.
+- Search matches keys and values, opens whatever hides a match, and steps through results
+  (`Enter`, `Shift+Enter`).
+- With the tree focused, arrow keys move between rows and open or close them.
 
 ## How
 

@@ -1,6 +1,6 @@
 # 02 Sending and cookies
 
-**Status:** In progress. Cookies and header rules work and are tested; the permission prompt and UI are next.
+**Status:** Done
 
 ## First send to a site
 

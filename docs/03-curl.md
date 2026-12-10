@@ -1,6 +1,6 @@
 # 03 Curl import and export
 
-**Status:** In progress. The parser and exporter are done and tested; the paste and copy buttons come with the editor.
+**Status:** Done
 
 ## Import
 
