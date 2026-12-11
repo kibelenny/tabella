@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chai &amp; Co · Orders</title>
+    <style>
+      :root { color-scheme: light; --ink: #1d2433; --muted: #667085; --line: #e4e7ec; --tea: #8a4b14; --bg: #faf8f5; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 14px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+      header { display: flex; align-items: center; justify-content: space-between; padding: 14px 28px; background: #fff; border-bottom: 1px solid var(--line); }
+      header strong { font-size: 17px; color: var(--tea); }
+      header span { color: var(--muted); }
+      main { display: grid; grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr); gap: 24px; max-width: 1100px; margin: 0 auto; padding: 28px; }
+      h1 { margin: 0 0 14px; font-size: 20px; }
+      h2 { margin: 0 0 10px; font-size: 16px; }
+      .filters { display: flex; gap: 8px; margin-bottom: 14px; }
+      .filters button { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; cursor: pointer; font: inherit; }
+      .filters button[aria-pressed='true'] { border-color: var(--tea); background: var(--tea); color: #fff; }
+      table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+      th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); }
+      th { color: var(--muted); font-weight: 500; font-size: 13px; }
+      tbody tr { cursor: pointer; }
+      tbody tr:hover, tbody tr[aria-selected='true'] { background: #f6efe7; }
+      td.total { text-align: right; font-variant-numeric: tabular-nums; }
+      .status { padding: 2px 8px; border-radius: 999px; font-size: 12px; background: #ecfdf3; color: #067647; }
+      .status.shipped { background: #eff4ff; color: #3538cd; }
+      aside { padding: 18px; background: #fff; border: 1px solid var(--line); border-radius: 8px; align-self: start; }
+      aside p { margin: 4px 0; color: var(--muted); }
+      aside .action { margin-top: 14px; padding: 8px 14px; border: 0; border-radius: 6px; background: var(--tea); color: #fff; cursor: pointer; font: inherit; }
+      aside .action:disabled { opacity: 0.5; cursor: default; }
+    </style>
+  </head>
+  <body>
+    <header><strong>Chai &amp; Co</strong><span id="who">Loading…</span></header>
+    <main>
+      <section>
+        <h1>Orders</h1>
+        <div class="filters" role="group" aria-label="Show orders">
+          <button type="button" data-status="paid" aria-pressed="true">Paid</button>
+          <button type="button" data-status="shipped" aria-pressed="false">Shipped</button>
+          <button type="button" data-status="all" aria-pressed="false">All</button>
+        </div>
+        <table>
+          <thead><tr><th>Order</th><th>Customer</th><th>City</th><th>Status</th><th class="total">Total (KES)</th></tr></thead>
+          <tbody id="orders"></tbody>
+        </table>
+      </section>
+      <aside id="detail"><h2>Order details</h2><p>Pick an order to see it here.</p></aside>
+    </main>
+    <script>
+      const api = (path, options = {}) =>
+        fetch(path, { ...options, headers: { 'content-type': 'application/json', 'x-client': 'web', ...options.headers } }).then((r) => r.json());
+      const money = (n) => n.toLocaleString('en', { minimumFractionDigits: 2 });
+      const esc = (text) => String(text).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+      let status = 'paid';
+
+      async function loadOrders() {
+        const { data } = await api('/v1/orders/search', { method: 'POST', body: JSON.stringify({ status, page: 1 }) });
+        document.getElementById('orders').innerHTML = data
+          .map((o) => `<tr data-id="${o.id}"><td>${o.reference}</td><td>${esc(o.customer.name)}</td><td>${esc(o.delivery.city)}</td><td><span class="status ${o.status}">${o.status}</span></td><td class="total">${money(o.total)}</td></tr>`)
+          .join('') || '<tr><td colspan="5">No orders.</td></tr>';
+      }
+
+      async function showOrder(id) {
+        document.querySelectorAll('tbody tr').forEach((row) => row.setAttribute('aria-selected', row.dataset.id === String(id)));
+        const o = await api(`/v1/orders/${id}`);
+        const customer = await api(`/v1/customers/${o.customer.id}`);
+        document.getElementById('detail').innerHTML = `
+          <h2>${o.reference}</h2>
+          <p>${esc(customer.name)} · ${esc(customer.email)}</p>
+          <p>${o.items.map((i) => `${i.quantity} × ${i.sku}`).join(', ')}</p>
+          <p>KES ${money(o.total)}, ${o.status}</p>
+          <button type="button" class="action" ${o.status === 'shipped' ? 'disabled' : ''}>Mark as shipped</button>`;
+        document.querySelector('.action').onclick = async () => {
+          await api(`/v1/orders/${id}`, { method: 'PATCH', body: JSON.stringify({ status: 'shipped' }) });
+          await loadOrders();
+          await showOrder(id);
+        };
+      }
+
+      document.getElementById('orders').onclick = (e) => {
+        const row = e.target.closest('tr[data-id]');
+        if (row) showOrder(row.dataset.id);
+      };
+      document.querySelectorAll('.filters button').forEach((button) => {
+        button.onclick = () => {
+          status = button.dataset.status;
+          document.querySelectorAll('.filters button').forEach((b) => b.setAttribute('aria-pressed', b === button));
+          loadOrders();
+        };
+      });
+      api('/v1/session').then(({ user }) => (document.getElementById('who').textContent = `${user.name}, ${user.role}`));
+      loadOrders();
+    </script>
+  </body>
+</html>

@@ -76,7 +76,8 @@ These come from the browser:
 | `npm run dev` | Rebuilds `dist` on every change |
 | `npm test` | Unit tests |
 | `npm run test:e2e` | Tests the built extension in Chromium. Run `npx playwright install chromium` once first |
-| `npm run screenshots` | Retakes the screenshots above, using a demo API on port 3000 |
+| `npm run demo` | Starts a demo shop at http://localhost:3000 to try Tabella on, including the DevTools tab |
+| `npm run screenshots` | Retakes the screenshots above, using the demo shop |
 
 Built with TypeScript, Preact and Vite. How each part is meant to work is described in [docs](docs/README.md).
 

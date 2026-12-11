@@ -39,6 +39,9 @@ It needs port 3000 to be free.
 
 ## Checked by hand
 
+`npm run demo` starts a small shop at http://localhost:3000 whose page calls an API, which is handy for the
+DevTools checks. The API answers 401 without the page's session cookie, so it also shows the cookie toggle.
+
 Load the extension first: `npm run build`, then `chrome://extensions` → Developer mode → **Load unpacked** → `dist/`.
 
 - [ ] First send to a new site shows the permission prompt; allowing and denying both behave as in [02](02-sending-and-cookies.md)
