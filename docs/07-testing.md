@@ -47,6 +47,6 @@ Load the extension first: `npm run build`, then `chrome://extensions` → Develo
 - [ ] First send to a new site shows the permission prompt; allowing and denying both behave as in [02](02-sending-and-cookies.md)
 - [ ] The toolbar icon opens the side panel, and the layout works at its narrowest width
 - [ ] **Open in tab** carries the request over
-- [ ] The DevTools panel lists calls, and **Use** opens one in the app
+- [x] The DevTools panel lists calls, and **Use** opens one in the app (checked 11 Dec 2026 against the demo shop)
 - [ ] A real service with cookie login returns logged-in data with the toggle on
 - [ ] The same service returns logged-out data with the toggle off
