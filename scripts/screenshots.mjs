@@ -8,8 +8,12 @@ const out = resolve(import.meta.dirname, '../docs/images');
 const extension = resolve(import.meta.dirname, '../dist-test');
 const API = 'http://localhost:3000';
 
-// Rejects if the port is taken, so we never screenshot someone else's server.
-const server = await startDemo(3000);
+// Reuses the demo shop if `npm run demo` is already running, but never someone else's server on the port.
+const server = await startDemo(3000).catch(async (error) => {
+  const page = await fetch(API).then((r) => r.text(), () => '');
+  if (error.code === 'EADDRINUSE' && page.includes('<title>Chai &amp; Co')) return null;
+  throw error;
+});
 
 const context = await chromium.launchPersistentContext('', {
   channel: 'chromium',
@@ -47,7 +51,8 @@ try {
   for (const [command, status] of [
     [`curl ${API}/v1/orders/999`, '404'],
     [`curl ${API}/v1/customers/cus_7294`, '200'],
-    [`curl -X PATCH ${API}/v1/orders/1041 --json '{"status":"shipped"}'`, '200'],
+    // Sets a status the order already has, so a shop someone has open doesn't change.
+    [`curl -X PATCH ${API}/v1/orders/1042 --json '{"status":"paid"}'`, '200'],
   ]) {
     await importCurl(page, command);
     await send(page, status);
@@ -91,5 +96,5 @@ try {
   await shoot(tab, 'tab-dark', 1280, 720, 'dark');
 } finally {
   await context.close();
-  server.close();
+  server?.close();
 }

@@ -38,6 +38,7 @@ export function FieldTable<T extends Field>({ label, fields, onChange, create, f
               type="text"
               class="code"
               aria-label={`${title} name`}
+              title={row.name}
               placeholder={isNew ? 'Name' : ''}
               list={suggestions}
               spellcheck={false}
@@ -62,6 +63,7 @@ export function FieldTable<T extends Field>({ label, fields, onChange, create, f
                 type="text"
                 class="code"
                 aria-label={`${title} value`}
+                title={row.value}
                 placeholder={isNew ? 'Value' : ''}
                 spellcheck={false}
                 autocomplete="off"

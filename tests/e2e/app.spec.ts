@@ -182,6 +182,23 @@ test('cancels a slow request', async ({ app }) => {
   await expect(app.getByText('404 Not Found')).toBeVisible();
 });
 
+test('shows the start of a loaded URL, and whole header names, in a narrow side panel', async ({ app }) => {
+  await app.setViewportSize({ width: 400, height: 760 });
+  const long = `${SERVER}/v1/customers/cus_7294/orders/ORD-2026-1042/items?expand=product,discounts`;
+  await url(app).focus();
+  await paste(app, `curl '${long}' -H 'Accept-Encoding: gzip' -H 'Accept-Language: en-US,en;q=0.9' -H 'Cache-Control: no-cache'`);
+  await expect(url(app)).toHaveValue(long);
+  expect(await url(app).evaluate((input: HTMLInputElement) => [input.scrollLeft, input.selectionStart])).toEqual([0, 0]);
+
+  const cutNames = await app.evaluate(() =>
+    [...document.querySelectorAll<HTMLInputElement>('input[aria-label$=" name"]')]
+      .filter((input) => input.value && input.scrollWidth > input.clientWidth)
+      .map((input) => input.value),
+  );
+  expect(cutNames).toEqual([]);
+  await expect(app.getByLabel('Header 1 name')).toHaveAttribute('title', 'Accept-Encoding');
+});
+
 test('fits a narrow side panel', async ({ app }) => {
   await app.setViewportSize({ width: 320, height: 640 });
   await app.getByLabel('Method').selectOption('OPTIONS');

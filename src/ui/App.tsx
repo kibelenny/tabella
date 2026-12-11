@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { requestAccess } from '../core/access';
 import { buildRequest } from '../core/build';
 import { toCurl } from '../core/curl/export';
@@ -39,6 +39,14 @@ export function App({ initial }: { initial: ApiRequest }) {
   const [showHistory, setShowHistory] = useState(false);
   const running = useRef<AbortController | null>(null);
   const urlInput = useRef<HTMLInputElement>(null);
+
+  // A loaded URL should show its start, not wherever the cursor was left.
+  useLayoutEffect(() => {
+    const input = urlInput.current;
+    if (!input || loadCount === 0) return;
+    input.setSelectionRange(0, 0);
+    input.scrollLeft = 0;
+  }, [loadCount]);
 
   const change = (part: Partial<ApiRequest>) => setRequest((current) => ({ ...current, ...part }));
 

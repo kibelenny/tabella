@@ -88,6 +88,10 @@ button.remove:disabled { visibility: hidden; }
 .field { display: flex; align-items: center; gap: 6px; }
 .field > input[type='text']:nth-of-type(2) { flex: 2; }
 .field > input[type='text']:nth-of-type(3), .field > .file { flex: 3; min-width: 0; }
+/* In the side panel, names like Accept-Encoding need the room more than long values do. */
+@media (max-width: 600px) {
+  .field > input[type='text']:nth-of-type(2), .field > input[type='text']:nth-of-type(3), .field > .file { flex: 1 1 0; }
+}
 .field.off > input[type='text'] { color: var(--muted); text-decoration: line-through; }
 .file { display: flex; align-items: center; height: 28px; padding: 0 8px; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
 .file:hover { background: var(--well); }

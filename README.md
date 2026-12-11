@@ -14,6 +14,17 @@ It opens in Chrome's side panel, next to the app you're working on, or in a full
 | --- | --- | --- |
 | <img src="docs/images/panel-request.png" width="270" alt="Side panel with an imported curl command, its JSON body and the response tree"> | <img src="docs/images/panel-cookies.png" width="270" alt="Side panel listing the browser's cookies for the site, with a search match highlighted in the response"> | <img src="docs/images/panel-history.png" width="270" alt="Side panel with the headers table above a list of earlier requests and their statuses"> |
 
+### Find out how an API works
+
+Open DevTools on any page and choose the **Tabella** tab. It lists the API calls the page makes, so you can see
+how an app talks to its server.
+
+<img src="docs/images/devtools-calls.png" alt="A demo shop's orders page, with DevTools open below it on the Tabella tab, listing four API calls such as POST /v1/orders/search, each with a Use button">
+
+Press **Use** on one, and it opens in the side panel, ready to change and send again.
+
+<img src="docs/images/devtools-use.png" alt="The same page, with a GET request for a customer loaded into the Tabella side panel on the right, its headers listed and browser-managed ones switched off">
+
 ## Features
 
 - **Curl import and export.** Paste a command, such as "Copy as cURL (bash)" from DevTools, into the URL field.
